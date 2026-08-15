@@ -3,12 +3,12 @@ import clsx from "clsx";
 import { type ReactNode, useContext, useEffect, useState } from "react";
 import type { ProjectType } from "@/app/(protected)/admin/projects/(projects)/components/Project/types";
 import { UserContext } from "@/components/AuthContext/authContext";
+import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Nav } from "@/components/Nav";
 import { useNavigationDocked } from "@/hooks/useNavigationDocked";
 import { ScaffoldContent } from "../ScaffoldContent";
 import styles from "./scaffold.module.css";
-import { Footer } from "@/components/Footer";
 
 export const Scaffold: React.FC<{ children?: ReactNode }> = ({ children }) => {
     const appBarState = useContext(AppBarStateContext);

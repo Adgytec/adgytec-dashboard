@@ -23,7 +23,7 @@ import { MarkdownShortcutPlugin } from "@lexical/react/LexicalMarkdownShortcutPl
 import { RichTextPlugin } from "@lexical/react/LexicalRichTextPlugin";
 import { HeadingNode, QuoteNode } from "@lexical/rich-text";
 import { TableCellNode, TableNode, TableRowNode } from "@lexical/table";
-import { usePathname, useRouter } from "next/navigation";
+// import { usePathname, useRouter } from "next/navigation";
 import {
     type Dispatch,
     type MutableRefObject,
@@ -32,6 +32,7 @@ import {
     useState,
 } from "react";
 import { DialogTrigger } from "react-aria-components";
+import { useBlogCreateActions } from "../../context/blogCreateAction";
 import type { BlogDetails, NewImages } from "../../create/page";
 import styles from "./editor.module.css";
 import ImageNode from "./nodes/ImageNode";
@@ -82,8 +83,10 @@ interface EditorActionsProps {
 function EditorActions({ setBlogDetails }: EditorActionsProps) {
     const [editor] = useLexicalComposerContext();
     // const isEmpty = useLexicalIsTextContentEmpty(editor);
-    const pathName = usePathname();
-    const router = useRouter();
+    // const pathName = usePathname();
+    // const router = useRouter();
+
+    const { goToMetadata } = useBlogCreateActions();
 
     const _previewRef = useRef<HTMLDialogElement | null>(null);
     const [previewContent, setPreviewContent] = useState<string>(
@@ -101,7 +104,8 @@ function EditorActions({ setBlogDetails }: EditorActionsProps) {
                 };
             });
 
-            router.push(`${pathName}?view=metadata`);
+            // router.push(`${pathName}?view=metadata`);
+            goToMetadata();
         });
     };
 

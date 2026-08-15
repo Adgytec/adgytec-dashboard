@@ -29,6 +29,7 @@ import {
     flattenCategories,
     ProjectMetadataContext,
 } from "../../../context/projectMetadataContext";
+import { useBlogCreateActions } from "../../context/blogCreateAction";
 import type { BlogDetails, NewImages } from "../../create/page";
 import styles from "./details.module.css";
 
@@ -48,6 +49,7 @@ const Details = ({
     uuidRef,
 }: DetailsProps) => {
     const snackbarQueue = useSnackbarQueue();
+    const { goToEditor } = useBlogCreateActions();
 
     const userWithRole = useContext(UserContext);
     const user = useMemo(() => {
@@ -356,9 +358,7 @@ const Details = ({
                 <div className={styles.actions}>
                     <Button
                         color="outlined"
-                        onPress={() => {
-                            router.back();
-                        }}
+                        onPress={goToEditor}
                         isDisabled={creating}
                     >
                         Previous

@@ -1,12 +1,7 @@
 "use client";
 
 import { useSnackbarQueue } from "@adgytec/adgytec-web-ui-components";
-import {
-    useParams,
-    usePathname,
-    useRouter,
-    useSearchParams,
-} from "next/navigation";
+import { useParams, usePathname, useRouter } from "next/navigation";
 import {
     useCallback,
     useContext,
@@ -18,6 +13,9 @@ import {
 import { UserContext } from "@/components/AuthContext/authContext";
 import Details from "../components/details/Details";
 import Editor from "../components/editor/Editor";
+import { BlogCreateContext } from "../context/blogCreateAction";
+
+type BlogCreateView = "editor" | "metadata";
 
 export type BlogDetails = {
     title: string;
@@ -42,7 +40,7 @@ const CreateBlog = () => {
     }, [userWithRole]);
 
     const params = useParams<{ projectId: string }>();
-    const view = useSearchParams().get("view");
+    const [view, setView] = useState<BlogCreateView>("editor");
     const router = useRouter();
     const pathName = usePathname();
 
@@ -98,27 +96,38 @@ const CreateBlog = () => {
     }, [generateUUID]);
 
     return (
-        <div>
-            <Editor
-                uuidRef={uuidRef}
-                setBlogDetails={setBlogDetails}
-                newImagesRef={newImagesRef}
-                setDeletedImages={setDeletedImages}
-                hidden={view !== "editor"}
-            />
+        <BlogCreateContext
+            value={{
+                goToEditor: () => {
+                    setView("editor");
+                },
+                goToMetadata: () => {
+                    setView("metadata");
+                },
+            }}
+        >
+            <div>
+                <Editor
+                    uuidRef={uuidRef}
+                    setBlogDetails={setBlogDetails}
+                    newImagesRef={newImagesRef}
+                    setDeletedImages={setDeletedImages}
+                    hidden={view !== "editor"}
+                />
 
-            {view === "metadata" && (
-                <div>
-                    <Details
-                        uuidRef={uuidRef}
-                        blogDetails={blogDetails}
-                        setBlogDetails={setBlogDetails}
-                        newImagesRef={newImagesRef}
-                        deletedImages={deletedImages}
-                    />
-                </div>
-            )}
-        </div>
+                {view === "metadata" && (
+                    <div>
+                        <Details
+                            uuidRef={uuidRef}
+                            blogDetails={blogDetails}
+                            setBlogDetails={setBlogDetails}
+                            newImagesRef={newImagesRef}
+                            deletedImages={deletedImages}
+                        />
+                    </div>
+                )}
+            </div>
+        </BlogCreateContext>
     );
 };
 5;
