@@ -281,21 +281,18 @@ const PriseReportItemComp = ({
                                         label="Territoire"
                                         name="Territoire"
                                         value={item.Territoire}
-                                        isReadOnly
                                     />
 
                                     <Input
                                         label="Site d'intervention"
                                         name="Site d'intervention"
                                         value={item["Site d'intervention"]}
-                                        isReadOnly
                                     />
 
                                     <Input
                                         label="Infrastructures"
                                         name="Infrastructures"
                                         value={item.Infrastructures}
-                                        isReadOnly
                                     />
 
                                     <Input
