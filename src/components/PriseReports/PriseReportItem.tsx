@@ -280,19 +280,24 @@ const PriseReportItemComp = ({
                                     <Input
                                         label="Territoire"
                                         name="Territoire"
-                                        value={item.Territoire}
+                                        defaultValue={item.Territoire}
+                                        isReadOnly={isUpdating}
                                     />
 
                                     <Input
                                         label="Site d'intervention"
                                         name="Site d'intervention"
-                                        value={item["Site d'intervention"]}
+                                        defaultValue={
+                                            item["Site d'intervention"]
+                                        }
+                                        isReadOnly={isUpdating}
                                     />
 
                                     <Input
                                         label="Infrastructures"
                                         name="Infrastructures"
-                                        value={item.Infrastructures}
+                                        defaultValue={item.Infrastructures}
+                                        isReadOnly={isUpdating}
                                     />
 
                                     <Input
